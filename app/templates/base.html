@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}每日查库系统{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- AdminLTE v4 CSS -->
+  <link rel="stylesheet"
+        href="{{ url_for('static', path='adminlte/dist/css/adminlte.min.css') }}">
+
+  <!-- 自定义样式（后期微调用） -->
+  <link rel="stylesheet"
+        href="{{ url_for('static', path='css/custom.css') }}">
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+<div class="app-wrapper">
+
+  <!-- 顶部导航栏 -->
+  <nav class="app-header navbar navbar-expand bg-body">
+    <div class="container-fluid">
+
+      <!-- 左侧 -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" data-lte-toggle="sidebar" href="#">
+            <i class="bi bi-list"></i>
+          </a>
+        </li>
+        <li class="nav-item d-none d-md-block">
+          <span class="nav-link fw-bold">每日查库系统</span>
+        </li>
+      </ul>
+
+      <!-- 右侧 -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <span class="nav-link">
+            当前用户：{{ current_user.emp_no if current_user else '未登录' }}
+          </span>
+        </li>
+        <li class="nav-item">
+          <a href="/logout" class="nav-link">退出</a>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- 左侧菜单 -->
+  <aside class="app-sidebar bg-dark shadow">
+    <div class="sidebar-brand">
+      <a href="/" class="brand-link">
+        <span class="brand-text fw-light">查库打卡</span>
+      </a>
+    </div>
+
+    <div class="sidebar-wrapper">
+      <nav>
+        <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
+
+          <li class="nav-item">
+            <a href="/checkin" class="nav-link">
+              <i class="nav-icon bi bi-camera"></i>
+              <p>今日打卡</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/dashboard" class="nav-link">
+              <i class="nav-icon bi bi-table"></i>
+              <p>打卡记录</p>
+            </a>
+          </li>
+
+          {% if current_user and current_user.role == 'admin' %}
+          <li class="nav-item">
+            <a href="/admin" class="nav-link">
+              <i class="nav-icon bi bi-gear"></i>
+              <p>管理页面</p>
+            </a>
+          </li>
+          {% endif %}
+
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- 主内容区域 -->
+  <main class="app-main">
+    <div class="app-content">
+      <div class="container-fluid pt-3">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="app-footer">
+    <div class="float-end d-none d-sm-inline">
+      内控系统
+    </div>
+    <strong>© 2026</strong>
+  </footer>
+
+</div>
+
+<!-- AdminLTE v4 JS -->
+<script src="{{ url_for('static', path='adminlte/dist/js/adminlte.min.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

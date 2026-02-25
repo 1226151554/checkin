@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}今日查库打卡{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-md-8 col-lg-6">
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">每日查库打卡</h3>
+      </div>
+
+      <form action="/checkin" method="post" enctype="multipart/form-data">
+        <div class="card-body">
+
+          <!-- 打卡日期 -->
+          <div class="mb-3">
+            <label for="checkin_date" class="form-label">打卡日期</label>
+            <input type="date"
+                   class="form-control"
+                   id="checkin_date"
+                   name="checkin_date"
+                   required>
+          </div>
+
+          <!-- 上传图片 -->
+          <div class="mb-3">
+            <label for="photo" class="form-label">查库截图</label>
+            <input type="file"
+                   class="form-control"
+                   id="photo"
+                   name="photo"
+                   accept="image/*"
+                   required>
+            <div class="form-text">
+              请上传当日查库截图（支持 jpg / png）
+            </div>
+          </div>
+
+          <!-- 当前网点提示 -->
+          <div class="mb-3">
+            <label class="form-label">当前识别网点</label>
+            <input type="text"
+                   class="form-control"
+                   value="{{ branch_name if branch_name else '系统将根据IP自动识别' }}"
+                   disabled>
+          </div>
+
+        </div>
+
+        <div class="card-footer text-end">
+          <button type="submit" class="btn btn-primary">
+            提交打卡
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
